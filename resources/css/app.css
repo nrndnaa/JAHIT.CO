@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Add to the bottom of your main CSS file (after the welcome page styles) */
+
+.auth-split {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) 1.1fr;
+}
+
+/* left: form column */
+.auth-split .auth-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 48px;
+}
+.auth-split .auth-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.auth-mini-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  opacity: .7;
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+}
+.auth-mini-features b { margin-right: 6px; }
+
+/* right: artwork column (inherits your existing hero-art / fabric styles) */
+.auth-split .auth-art {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px;
+  background: rgba(0, 0, 0, .04); /* swap for your welcome page background tone */
+}
+.auth-split .auth-art h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.1;
+  margin: 0;
+}
+.auth-split .auth-art p { margin: 0; max-width: 40ch; opacity: .75; }
+.auth-split .auth-art .hero-art {
+  position: relative;
+  margin-top: 24px;
+  min-height: 360px;
+}
+
+/* mobile: hide artwork, keep the form */
+@media (max-width: 860px) {
+  .auth-split { grid-template-columns: 1fr; }
+  .auth-split .auth-art { display: none; }
+  .auth-split .auth-side { padding: 24px; }
+}
+
+.addon-list { display: flex; flex-direction: column; gap: 10px; }
+
+.addon-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 14px; border: 1.5px solid #e2ddd5; border-radius: 12px;
+    background: #fff; transition: border-color .15s, background .15s;
+}
+.addon-row.is-on { border-color: #1f1d1a; background: #faf7f2; }
+
+.addon-info  { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.addon-name  { font-weight: 600; font-size: 14px; }
+.addon-price { font-size: 13px; color: #6f6a63; }
+.addon-line  { font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+.addon-btn {
+    flex-shrink: 0; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    border: 1.5px solid #1f1d1a; background: #fff; color: #1f1d1a;
+    transition: background .15s, color .15s;
+}
+.addon-btn:hover { background: #f3efe8; }
+.addon-btn .when-on { display: none; }
+.addon-row.is-on .addon-btn { background: #1f1d1a; color: #fff; }
+.addon-row.is-on .addon-btn .when-off { display: none; }
+.addon-row.is-on .addon-btn .when-on  { display: inline; }
+
+@media (max-width: 480px) {
+    .addon-row { flex-wrap: wrap; }
+    .addon-line { order: 3; }
+}
