@@ -114,6 +114,7 @@
         </section>
     </div>
 
+    @include('finance.analytics')
     {{-- services --}}
     <section class="report-card service-report-card">
         <div class="report-card-head">

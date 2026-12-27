@@ -110,6 +110,7 @@ class ReportController extends Controller
             'canPrev'   => $month->gt($earliest),
             'canNext'   => $month->lt($latest),
             'summary'   => $summary,
+            'analytics' => app(\App\Services\ReportAnalytics::class)->forMonth($month),
             'services'  => $services,
             'salesSum'  => $sales,
             'trendLabels' => $trendLabels,
