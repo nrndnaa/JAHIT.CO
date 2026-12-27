@@ -24,7 +24,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::defaultView('vendor.pagination.finance');
         Paginator::defaultSimpleView('vendor.pagination.finance');
-         if ($this->app->environment('production')) {
-        URL::forceScheme('https');
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 }
