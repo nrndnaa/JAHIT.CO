@@ -21,19 +21,19 @@
         </div>
     </form>
 
-    <div class="finance-table-wrap">
+    <div class="finance-table-wrap customer-list">
         <table class="finance-table">
             <thead><tr><th>Nama pelanggan</th><th>E-mel</th><th>Nombor telefon</th><th>Tempahan</th><th>Status akaun</th><th>Tarikh daftar</th><th></th></tr></thead>
             <tbody>
                 @forelse ($customers as $customer)
                     <tr>
-                        <td><a class="customer-name" href="{{ route('tailor.customers.show', $customer->user_id) }}"><strong>{{ $customer->u_name }}</strong></a></td>
-                        <td>{{ $customer->u_email }}</td>
-                        <td>{{ $customer->u_phone ?: '—' }}</td>
-                        <td>{{ $customer->bookings_count }}</td>
-                        <td><span class="finance-status {{ $customer->u_isActive ? 'confirmed' : 'rejected' }}">{{ $customer->u_isActive ? 'Aktif' : 'Tidak aktif' }}</span></td>
-                        <td>{{ $customer->u_createdAt ? \Illuminate\Support\Carbon::parse($customer->u_createdAt)->format('d M Y') : '—' }}</td>
-                        <td><a class="text-link" href="{{ route('tailor.customers.show', $customer->user_id) }}">Lihat →</a></td>
+                        <td class="customer-list-name"><a class="customer-name" href="{{ route('tailor.customers.show', $customer->user_id) }}"><strong>{{ $customer->u_name }}</strong></a></td>
+                        <td data-label="E-mel">{{ $customer->u_email }}</td>
+                        <td data-label="Telefon">{{ $customer->u_phone ?: '—' }}</td>
+                        <td data-label="Tempahan">{{ $customer->bookings_count }}</td>
+                        <td data-label="Status akaun"><span class="finance-status {{ $customer->u_isActive ? 'confirmed' : 'rejected' }}">{{ $customer->u_isActive ? 'Aktif' : 'Tidak aktif' }}</span></td>
+                        <td data-label="Tarikh daftar">{{ $customer->u_createdAt ? \Illuminate\Support\Carbon::parse($customer->u_createdAt)->format('d M Y') : '—' }}</td>
+                        <td class="customer-list-action"><a class="text-link" href="{{ route('tailor.customers.show', $customer->user_id) }}" aria-label="Lihat profil {{ $customer->u_name }}">Lihat profil →</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="7" class="finance-empty">{{ $search !== '' ? 'Tiada pelanggan sepadan dengan carian ini.' : 'Belum ada pelanggan berdaftar.' }}</td></tr>
