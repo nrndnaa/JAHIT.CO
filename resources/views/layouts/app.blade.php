@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/jahitco.css') }}?v={{ filemtime(public_path('css/jahitco.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}?v={{ filemtime(public_path('css/responsive.css')) }}">
     <style>
         /* ============ ROLE THEMES ============ */
         body.role-tailor {
@@ -335,8 +336,11 @@
             const controls = document.querySelectorAll('[data-sidebar-toggle]');
             const mobile = window.matchMedia('(max-width: 900px)');
             const key = 'jahitco-sidebar-collapsed';
+            const menuButton = document.querySelector('.mobile-menu-toggle');
+            const closeButton = sidebar.querySelector('.sidebar-toggle');
             const sync = () => {
                 const expanded = mobile.matches ? body.classList.contains('sidebar-open') : !body.classList.contains('sidebar-collapsed');
+                sidebar.inert = mobile.matches && !expanded;
                 controls.forEach((button) => {
                     button.setAttribute('aria-expanded', String(expanded));
                     const label = mobile.matches ? (expanded ? 'Tutup menu' : 'Buka menu') : (expanded ? 'Kecilkan menu sisi' : 'Besarkan menu sisi');
@@ -344,9 +348,23 @@
                     button.setAttribute('title', label);
                 });
             };
+            const closeMobileMenu = (restoreFocus = true) => {
+                if (!body.classList.contains('sidebar-open')) return;
+                body.classList.remove('sidebar-open');
+                sync();
+                if (restoreFocus && mobile.matches) menuButton.focus();
+            };
             if (!mobile.matches && localStorage.getItem(key) === 'true') body.classList.add('sidebar-collapsed');
             controls.forEach((button) => button.addEventListener('click', () => {
-                if (mobile.matches) body.classList.toggle('sidebar-open');
+                if (mobile.matches) {
+                    if (body.classList.contains('sidebar-open')) {
+                        closeMobileMenu();
+                        return;
+                    }
+                    body.classList.add('sidebar-open');
+                    sync();
+                    closeButton.focus();
+                }
                 else {
                     body.classList.toggle('sidebar-collapsed');
                     localStorage.setItem(key, String(body.classList.contains('sidebar-collapsed')));
@@ -355,13 +373,26 @@
             }));
             sidebar.querySelectorAll('a').forEach((link) => {
                 link.setAttribute('aria-label', link.textContent.trim().replace(/\s+/g, ' '));
-                link.addEventListener('click', () => body.classList.remove('sidebar-open'));
+                link.addEventListener('click', () => closeMobileMenu(false));
             });
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') body.classList.remove('sidebar-open');
+                if (!mobile.matches || !body.classList.contains('sidebar-open')) return;
+                if (event.key === 'Escape') closeMobileMenu();
+                if (event.key === 'Tab') {
+                    const focusable = [...sidebar.querySelectorAll('a[href], button:not([disabled])')];
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (event.shiftKey && document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && document.activeElement === last) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                }
             });
             document.addEventListener('click', (event) => {
-                if (mobile.matches && body.classList.contains('sidebar-open') && !sidebar.contains(event.target) && !event.target.closest('[data-sidebar-toggle]')) body.classList.remove('sidebar-open');
+                if (mobile.matches && body.classList.contains('sidebar-open') && !sidebar.contains(event.target) && !event.target.closest('[data-sidebar-toggle]')) closeMobileMenu();
             });
             mobile.addEventListener('change', () => {
                 body.classList.remove('sidebar-open');
@@ -503,8 +534,8 @@
     body.idle-session-open { overflow:hidden; }
     @media(prefers-reduced-motion:reduce) { .idle-session-stay { transition:none; } }
 </style>
-<button class="faq-launcher" type="button" aria-haspopup="dialog" aria-controls="faq-dialog" onclick="document.getElementById('faq-dialog').showModal()">
-    <span class="faq-mark" aria-hidden="true">?</span> Soalan Lazim
+<button class="faq-launcher" type="button" aria-label="Soalan Lazim" aria-haspopup="dialog" aria-controls="faq-dialog" onclick="document.getElementById('faq-dialog').showModal()">
+    <span class="faq-mark" aria-hidden="true">?</span><span class="faq-label">Soalan Lazim</span>
 </button>
 <dialog class="faq-dialog" id="faq-dialog" aria-labelledby="faq-title">
     <div class="faq-head">

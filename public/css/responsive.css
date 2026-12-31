@@ -1,0 +1,124 @@
+/* Shared layouts for smaller screens. Desktop styles remain in jahitco.css. */
+.main, .content, .guest { min-width: 0; }
+img, video { max-width: 100%; }
+.sidebar { overflow-y: auto; overscroll-behavior: contain; }
+.sidebar-head, .sidebar nav, .sidebar-bottom { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+    .main { margin-left: 0; }
+    .sidebar {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+        overscroll-behavior: contain;
+    }
+    .sidebar .sidebar-toggle {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+    }
+    .sidebar-open { overflow: hidden; }
+    .sidebar .nav-link { min-height: 44px; }
+    body .topbar {
+        padding: 0;
+        min-height: 64px;
+        padding-top: env(safe-area-inset-top);
+    }
+    body .topbar .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px !important;
+        padding: 8px 14px !important;
+        min-height: 64px !important;
+    }
+    body .topbar .top-heading { flex: 1 1 0; min-width: 0; }
+    body .topbar .top-title {
+        font-size: clamp(16px, 3.5vw, 20px) !important;
+        overflow-wrap: anywhere;
+    }
+    body .topbar .mobile-menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+    body .topbar .top-user { flex: 0 0 auto; align-self: center; }
+    .content { padding: 20px 16px max(48px, env(safe-area-inset-bottom)); }
+    .table-card, .finance-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+    .table-card table, .finance-table-wrap table { min-width: 540px; }
+    .form-grid, .form-row, .dash-grid, .cust-grid,
+    .modern-chart-grid, .action-grid, .report-stats {
+        min-width: 0;
+    }
+    .form-grid > *, .form-row > *, .dash-grid > *, .cust-grid > *,
+    .modern-chart-grid > *, .action-grid > * { min-width: 0; }
+    body .faq-launcher {
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(14px, env(safe-area-inset-bottom));
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        justify-content: center;
+    }
+    .faq-launcher .faq-label { display: none; }
+    .sidebar-open .faq-launcher { visibility: hidden; }
+}
+
+@media (max-width: 600px) {
+    .content { padding-inline: 12px; }
+    .content .form-row, .content .form-grid,
+    .content .action-grid, .content .modern-chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .content .section-head, .content .action-bar {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .content .stat-grid, .content .announcement-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+        gap: 10px;
+    }
+    .content .stat-card { padding: 14px; }
+    .content .form-card, .content .detail-card, .content .panel {
+        padding: 18px 14px;
+    }
+    .content input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+    .content select, .content textarea, .auth-side input:not([type=checkbox]):not([type=radio]),
+    .auth-side select, .auth-side textarea {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+    .row-actions, .hero-actions-row, .chip-row { flex-wrap: wrap; }
+    .pager-list { flex-wrap: wrap; }
+    .auth-split { min-height: 100vh; min-height: 100dvh; }
+    .auth-split .auth-side {
+        padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+        gap: 24px;
+    }
+    .auth-split .auth-card { width: 100%; }
+    .landing-campaign-copy {
+        width: calc(100% - 32px);
+        padding: 36px 0;
+    }
+    .landing-campaign-copy h1 { font-size: clamp(34px, 9vw, 54px); }
+    .order-guide-inner { width: calc(100% - 32px); }
+    .order-guide-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .order-guide-step { min-height: 0; padding: 22px; }
+    .order-guide-step:not(:last-child)::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .main { transition: none; }
+}
