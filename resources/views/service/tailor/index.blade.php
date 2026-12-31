@@ -129,13 +129,13 @@
             <tbody>
             @foreach($services as $s)
                 <tr class="{{ $s->sr_isActive ? '' : 'row-muted' }}">
-                    <td>
+                    <td data-label="Servis">
                         <b>{{ $s->sr_serviceName }}</b>
                         @if($s->sr_description)
                             <div class="cell-sub">{{ \Illuminate\Support\Str::limit($s->sr_description, 70) }}</div>
                         @endif
                     </td>
-                    <td>
+                    <td data-label="Gambar">
                         @if($s->portfolioPhotos->isNotEmpty())
                             <span style="display:flex;align-items:center;gap:5px">
                                 @foreach($s->portfolioPhotos->take(3) as $photo)
@@ -149,15 +149,15 @@
                             <span class="muted">—</span>
                         @endif
                     </td>
-                    <td>{{ $s->sr_duration ? $s->sr_duration.' hari' : '—' }}</td>
-                    <td>{{ $s->sr_startPrice !== null ? 'RM'.number_format($s->sr_startPrice, 2) : '—' }}</td>
-                    <td>{{ $s->bookings_count }}</td>
-                    <td>
+                    <td data-label="Tempoh">{{ $s->sr_duration ? $s->sr_duration.' hari' : '—' }}</td>
+                    <td data-label="Harga mula">{{ $s->sr_startPrice !== null ? 'RM'.number_format($s->sr_startPrice, 2) : '—' }}</td>
+                    <td data-label="Tempahan">{{ $s->bookings_count }}</td>
+                    <td data-label="Status">
                         <span class="status {{ $s->sr_isActive ? 'status-completed' : 'status-cancelled' }}">
                             {{ $s->sr_isActive ? 'Aktif' : 'Tidak aktif' }}
                         </span>
                     </td>
-                    <td>
+                    <td class="mobile-table-actions">
                         <div class="row-actions">
                             <a class="btn btn-outline btn-sm" href="{{ route('tailor.services.edit', $s->service_id) }}">Ubah</a>
                             <form method="POST" action="{{ route('tailor.services.toggle', $s->service_id) }}"

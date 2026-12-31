@@ -47,15 +47,15 @@
             <tbody>
             @foreach($addons as $a)
                 <tr class="{{ $a->ao_isActive ? '' : 'row-muted' }}">
-                    <td><b>{{ $a->ao_name }}</b></td>
-                    <td>{{ $a->ao_price !== null ? 'RM'.number_format($a->ao_price, 2) : 'Ikut rekaan' }}</td>
-                    <td>{{ $a->ao_price === null ? '—' : ($a->ao_perPiece ? 'Setiap helai' : 'Sekali sahaja') }}</td>
-                    <td>
+                    <td data-label="Add-on"><b>{{ $a->ao_name }}</b></td>
+                    <td data-label="Harga">{{ $a->ao_price !== null ? 'RM'.number_format($a->ao_price, 2) : 'Ikut rekaan' }}</td>
+                    <td data-label="Jenis">{{ $a->ao_price === null ? '—' : ($a->ao_perPiece ? 'Setiap helai' : 'Sekali sahaja') }}</td>
+                    <td data-label="Status">
                         <span class="status {{ $a->ao_isActive ? 'status-completed' : 'status-cancelled' }}">
                             {{ $a->ao_isActive ? 'Aktif' : 'Tidak aktif' }}
                         </span>
                     </td>
-                    <td>
+                    <td class="mobile-table-actions">
                         <div class="row-actions">
                             <button type="button" class="btn btn-outline btn-sm" data-edit="addon-edit-{{ $a->addon_id }}">Ubah</button>
                             <form method="POST" action="{{ route('tailor.addons.toggle', $a->addon_id) }}"

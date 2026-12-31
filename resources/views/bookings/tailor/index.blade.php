@@ -44,13 +44,13 @@
             @foreach($bookings as $b)
                 @php $new = $unread[$b->booking_id] ?? 0; @endphp
                 <tr>
-                    <td><b>B-{{ str_pad($b->booking_id, 4, '0', STR_PAD_LEFT) }}</b></td>
-                    <td>{{ $b->u_name }}</td>
-                    <td>{{ $b->sr_serviceName }}</td>
-                    <td>{{ $b->b_quantity }}</td>
-                    <td>{{ \Illuminate\Support\Carbon::parse($b->b_createdAt)->diffForHumans() }}</td>
-                    <td>@include('partials.status', ['s' => $b->b_status])</td>
-                    <td>
+                    <td data-label="Kod"><b>B-{{ str_pad($b->booking_id, 4, '0', STR_PAD_LEFT) }}</b></td>
+                    <td data-label="Pelanggan">{{ $b->u_name }}</td>
+                    <td data-label="Servis">{{ $b->sr_serviceName }}</td>
+                    <td data-label="Kuantiti">{{ $b->b_quantity }}</td>
+                    <td data-label="Dihantar">{{ \Illuminate\Support\Carbon::parse($b->b_createdAt)->diffForHumans() }}</td>
+                    <td data-label="Status">@include('partials.status', ['s' => $b->b_status])</td>
+                    <td class="mobile-table-actions">
                         <div class="row-actions">
                             <a class="btn btn-msg btn-sm" href="{{ route('bookings.messages', $b->booking_id) }}">
                                 Mesej @if($new)<span class="msg-badge">{{ $new }}</span>@endif

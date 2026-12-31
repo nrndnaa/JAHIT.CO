@@ -36,11 +36,11 @@
             @foreach($visibleBookings as $b)
                 @php $new = $unread[$b->booking_id] ?? 0; @endphp
                 <tr>
-                    <td><b>{{ $b->o_orderNumber ?: 'B-'.str_pad($b->booking_id, 4, '0', STR_PAD_LEFT) }}</b></td>
-                    <td>{{ $b->sr_serviceName }}</td>
-                    <td>{{ \Illuminate\Support\Carbon::parse($b->b_createdAt)->format('d M Y') }}</td>
-                    <td>@include('partials.status', ['s' => $b->o_status ?: $b->b_status])</td>
-                    <td>
+                    <td data-label="Kod"><b>{{ $b->o_orderNumber ?: 'B-'.str_pad($b->booking_id, 4, '0', STR_PAD_LEFT) }}</b></td>
+                    <td data-label="Perkhidmatan">{{ $b->sr_serviceName }}</td>
+                    <td data-label="Tarikh">{{ \Illuminate\Support\Carbon::parse($b->b_createdAt)->format('d M Y') }}</td>
+                    <td data-label="Status">@include('partials.status', ['s' => $b->o_status ?: $b->b_status])</td>
+                    <td class="mobile-table-actions">
                         <div class="row-actions">
                             <a class="btn btn-msg btn-sm" href="{{ route('bookings.messages', $b->booking_id) }}">
                                 Mesej @if($new)<span class="msg-badge">{{ $new }}</span>@endif

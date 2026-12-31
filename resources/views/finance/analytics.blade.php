@@ -5,8 +5,8 @@
         <tbody>
         @php $maxRevenue = max(1, max(array_column($analytics['months'], 'revenue'))); @endphp
         @foreach($analytics['months'] as $item)
-            <tr><td>{{ $item['label'] }}</td><td class="num">{{ $item['orders'] }}</td><td class="num">RM{{ number_format($item['revenue'], 2) }}</td>
-            <td><span class="share-track"><i style="width:{{ min(100, $item['revenue'] / $maxRevenue * 100) }}%"></i></span></td></tr>
+            <tr><td data-label="Bulan">{{ $item['label'] }}</td><td data-label="Pesanan baharu" class="num">{{ $item['orders'] }}</td><td data-label="Hasil diterima" class="num">RM{{ number_format($item['revenue'], 2) }}</td>
+            <td data-label="Trend hasil"><span class="share-track"><i style="width:{{ min(100, $item['revenue'] / $maxRevenue * 100) }}%"></i></span></td></tr>
         @endforeach
         </tbody>
     </table></div>

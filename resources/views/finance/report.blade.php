@@ -148,9 +148,9 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td><b>Jumlah</b></td>
-                            <td class="num"><b>{{ $services->sum('orders') }}</b></td>
-                            <td class="num"><b>RM{{ number_format($salesSum, 2) }}</b></td>
+                            <td data-label="Jumlah"><b>Jumlah</b></td>
+                            <td data-label="Pesanan" class="num"><b>{{ $services->sum('orders') }}</b></td>
+                            <td data-label="Jualan" class="num"><b>RM{{ number_format($salesSum, 2) }}</b></td>
                             <td></td>
                         </tr>
                     </tfoot>
