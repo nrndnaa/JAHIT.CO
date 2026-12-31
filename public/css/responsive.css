@@ -122,3 +122,21 @@ img, video { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
     .sidebar, .main { transition: none; }
 }
+/* header containing the logo and menu */
+.site-header {
+  position: absolute; /* keep fixed or sticky if it already is */
+  z-index: 100;
+}
+
+/* dropdown panel */
+.mobile-menu {
+  z-index: 101;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+}
+
+/* hero text */
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
