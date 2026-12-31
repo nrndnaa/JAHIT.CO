@@ -4,6 +4,26 @@ img, video { max-width: 100%; }
 .sidebar { overflow-y: auto; overscroll-behavior: contain; }
 .sidebar-head, .sidebar nav, .sidebar-bottom { flex-shrink: 0; }
 
+@media (max-width: 1100px) {
+    .landing-campaign .landing-nav { z-index: 50; }
+    .landing-campaign .landing-mobile-menu > div {
+        top: calc(100% - 8px);
+        right: 0;
+        width: min(286px, 100%);
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #26332b;
+    }
+    .landing-mobile-menu > div a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    body:has(.landing-mobile-menu[open]) .faq-launcher { visibility: hidden; }
+}
+
 @media (max-width: 900px) {
     .main { margin-left: 0; }
     .sidebar {
