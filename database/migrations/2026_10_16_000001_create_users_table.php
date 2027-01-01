@@ -23,7 +23,7 @@ return new class extends Migration
 
             // Only ONE tailor account can ever exist (NULL for customers, 1 for the tailor)
             $table->tinyInteger('u_tailorFlag')->nullable()
-                  ->storedAs("IF(u_role = 'tailor', 1, NULL)")->unique('uq_single_tailor');
+                ->storedAs("CASE WHEN u_role = 'tailor' THEN 1 ELSE NULL END")->unique('uq_single_tailor');
         });
 
         // needed when SESSION_DRIVER=database (Laravel default)

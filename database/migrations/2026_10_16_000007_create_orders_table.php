@@ -45,7 +45,13 @@ return new class extends Migration
             $table->index('o_status', 'idx_ord_status');
         });
 
-        DB::statement('ALTER TABLE orders ADD CONSTRAINT chk_deposit CHECK (o_depositAmount IS NULL OR o_depositAmount < o_totalPrice)');
+        if (DB::getDriverName() === 'sqlite') {
+            foreach (['INSERT', 'UPDATE'] as $event) {
+                DB::statement("CREATE TRIGGER chk_deposit_{$event} BEFORE {$event} ON orders WHEN NEW.o_depositAmount IS NOT NULL AND NEW.o_depositAmount >= NEW.o_totalPrice BEGIN SELECT RAISE(ABORT, 'chk_deposit'); END");
+            }
+        } else {
+            DB::statement('ALTER TABLE orders ADD CONSTRAINT chk_deposit CHECK (o_depositAmount IS NULL OR o_depositAmount < o_totalPrice)');
+        }
     }
 
     public function down(): void

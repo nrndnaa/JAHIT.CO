@@ -29,7 +29,13 @@ return new class extends Migration
         });
 
         // Exactly one shop row allowed
-        DB::statement('ALTER TABLE shop_profile ADD CONSTRAINT chk_single_shop CHECK (shop_id = 1)');
+        if (DB::getDriverName() === 'sqlite') {
+            foreach (['INSERT', 'UPDATE'] as $event) {
+                DB::statement("CREATE TRIGGER chk_single_shop_{$event} BEFORE {$event} ON shop_profile WHEN NEW.shop_id != 1 BEGIN SELECT RAISE(ABORT, 'chk_single_shop'); END");
+            }
+        } else {
+            DB::statement('ALTER TABLE shop_profile ADD CONSTRAINT chk_single_shop CHECK (shop_id = 1)');
+        }
     }
 
     public function down(): void

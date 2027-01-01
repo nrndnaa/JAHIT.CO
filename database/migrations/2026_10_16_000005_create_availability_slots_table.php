@@ -20,7 +20,13 @@ return new class extends Migration
             $table->unique(['s_slotDate', 's_startTime'], 'uq_slot');
         });
 
-        DB::statement('ALTER TABLE availability_slots ADD CONSTRAINT chk_slot_time CHECK (s_endTime > s_startTime)');
+        if (DB::getDriverName() === 'sqlite') {
+            foreach (['INSERT', 'UPDATE'] as $event) {
+                DB::statement("CREATE TRIGGER chk_slot_time_{$event} BEFORE {$event} ON availability_slots WHEN NEW.s_endTime <= NEW.s_startTime BEGIN SELECT RAISE(ABORT, 'chk_slot_time'); END");
+            }
+        } else {
+            DB::statement('ALTER TABLE availability_slots ADD CONSTRAINT chk_slot_time CHECK (s_endTime > s_startTime)');
+        }
     }
 
     public function down(): void

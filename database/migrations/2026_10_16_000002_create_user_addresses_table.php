@@ -26,7 +26,7 @@ return new class extends Migration
 
             // At most ONE default address per user
             $table->unsignedBigInteger('ad_defaultKey')->nullable()
-                  ->virtualAs('IF(ad_isDefault = 1, user_id, NULL)')->unique('uq_one_default');
+                ->virtualAs('CASE WHEN ad_isDefault = 1 THEN user_id ELSE NULL END')->unique('uq_one_default');
         });
     }
 
